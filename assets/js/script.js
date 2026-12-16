@@ -42,8 +42,18 @@ const WEDDING_CONFIG = {
   venueMapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d548.6352405875293!2d73.23959316742922!3d22.324791555095782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fcff648b4a285%3A0xfbe5a460c5fdf8f8!2sShiv%20Ashish%20Party%20Plot!5e0!3m2!1sen!2sin!4v1797333784989!5m2!1sen!2sin",
 
-  // Optional backend endpoint for future RSVP API integration (leave empty for local demo mode)
-  rsvpEndpointUrl: "",
+  // Email notification settings (Both From & To fixed to pragneshprajapati1124@gmail.com)
+  // Fill in your EmailJS IDs below so emails send FROM & TO pragneshprajapati1124@gmail.com.
+  // Until those 3 IDs are added, FormSubmit AJAX is used as fallback when hosted on HTTP/HTTPS.
+  fromEmail: "pragneshprajapati1124@gmail.com",
+  toEmail: "pragneshprajapati1124@gmail.com",
+  emailJsPublicKey: "",
+  emailJsServiceId: "",
+  emailJsTemplateId: "",
+  emailNotificationEndpoint: "https://formsubmit.co/ajax/pragneshprajapati1124@gmail.com",
+
+  // Optional backend endpoint for future RSVP API integration
+  rsvpEndpointUrl: "https://formsubmit.co/ajax/pragneshprajapati1124@gmail.com",
 
   events: [
     {
@@ -292,31 +302,104 @@ function initPreloaderAndEnvelope() {
   if (waxSealBtn) waxSealBtn.addEventListener("click", openEnvelope);
   if (quickOpenBtn) quickOpenBtn.addEventListener("click", openEnvelope);
 
+  const enterSiteWithGuest = (guestName) => {
+    if (AppState.hasEnteredSite) return;
+    AppState.hasEnteredSite = true;
+
+    if (openingScreen) {
+      openingScreen.classList.add("dismissed");
+    }
+    document.body.classList.remove("envelope-locked");
+
+    // Pre-fill RSVP Guest Name for convenience
+    const rsvpNameInput = document.getElementById("rsvpName");
+    if (rsvpNameInput && guestName && !rsvpNameInput.value.trim()) {
+      rsvpNameInput.value = guestName;
+    }
+
+    // Start ambient music on explicit user interaction
+    if (!AppState.isMusicPlaying) {
+      toggleWeddingMusic(true);
+    }
+
+    if (guestName) {
+      showToast(`Welcome, ${guestName}! Enjoy the royal wedding invitation.`);
+    }
+
+    // Trigger Hero entrance & refresh scroll animations
+    setTimeout(() => {
+      runHeroEntranceAnimations();
+      if (typeof AOS !== "undefined") {
+        AOS.refresh();
+      }
+      if (typeof ScrollTrigger !== "undefined") {
+        ScrollTrigger.refresh();
+      }
+    }, 320);
+  };
+
+  const welcomeModalEl = document.getElementById("guestWelcomeModal");
+  const welcomeForm = document.getElementById("guestWelcomeForm");
+  const welcomeNameInput = document.getElementById("welcomeGuestName");
+
   if (enterBtn) {
     enterBtn.addEventListener("click", () => {
       if (AppState.hasEnteredSite) return;
-      AppState.hasEnteredSite = true;
 
-      if (openingScreen) {
-        openingScreen.classList.add("dismissed");
-      }
-      document.body.classList.remove("envelope-locked");
-
-      // Start ambient music on explicit user click of Enter button
-      if (!AppState.isMusicPlaying) {
-        toggleWeddingMusic(true);
-      }
-
-      // Trigger Hero entrance & refresh scroll animations
-      setTimeout(() => {
-        runHeroEntranceAnimations();
-        if (typeof AOS !== "undefined") {
-          AOS.refresh();
+      if (welcomeModalEl && typeof bootstrap !== "undefined") {
+        try {
+          const savedName = localStorage.getItem("manoj_sakshi_guest_name") || "";
+          if (welcomeNameInput && savedName && !welcomeNameInput.value.trim()) {
+            welcomeNameInput.value = savedName;
+          }
+        } catch (_err) {
+          // Ignore storage restrictions
         }
-        if (typeof ScrollTrigger !== "undefined") {
-          ScrollTrigger.refresh();
-        }
-      }, 320);
+
+        const welcomeModal = bootstrap.Modal.getOrCreateInstance(welcomeModalEl);
+        welcomeModal.show();
+        setTimeout(() => {
+          if (welcomeNameInput) welcomeNameInput.focus();
+        }, 280);
+      } else {
+        enterSiteWithGuest("");
+      }
+    });
+  }
+
+  if (welcomeForm && welcomeNameInput) {
+    welcomeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const guestName = welcomeNameInput.value.trim();
+
+      if (guestName.length < 2) {
+        welcomeNameInput.classList.add("is-invalid");
+        welcomeNameInput.focus();
+        return;
+      }
+
+      welcomeNameInput.classList.remove("is-invalid");
+      welcomeNameInput.classList.add("is-valid");
+
+      try {
+        localStorage.setItem("manoj_sakshi_guest_name", guestName);
+      } catch (_err) {
+        // Ignore storage restrictions
+      }
+
+      // Send guest name email notification asynchronously without blocking website entry
+      sendEmailNotification(`New Wedding Invitation Visitor: ${guestName}`, {
+        visitorName: guestName,
+        event: "Clicked Enter Wedding Invitation",
+        visitedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+        pageUrl: window.location.href
+      });
+
+      if (welcomeModalEl && typeof bootstrap !== "undefined") {
+        bootstrap.Modal.getOrCreateInstance(welcomeModalEl).hide();
+      }
+
+      enterSiteWithGuest(guestName);
     });
   }
 }
@@ -974,6 +1057,75 @@ function initRsvpForm() {
 }
 
 /**
+ * Sends a notification email (From: WEDDING_CONFIG.fromEmail -> To: WEDDING_CONFIG.toEmail).
+ * Uses EmailJS when Service/Template/PublicKey are configured; falls back to FormSubmit over HTTP/HTTPS.
+ * Fails silently in offline/file:// mode so guest experience is never blocked.
+ */
+async function sendEmailNotification(subject, data) {
+  const {
+    fromEmail,
+    toEmail,
+    emailJsPublicKey,
+    emailJsServiceId,
+    emailJsTemplateId,
+    emailNotificationEndpoint
+  } = WEDDING_CONFIG;
+
+  const formattedDetails = Object.entries(data)
+    .map(([key, val]) => `${key}: ${val || "-"}`)
+    .join("\n");
+
+  // 1. Primary: EmailJS (sends FROM & TO pragneshprajapati1124@gmail.com)
+  if (
+    emailJsPublicKey &&
+    emailJsServiceId &&
+    emailJsTemplateId &&
+    typeof emailjs !== "undefined"
+  ) {
+    try {
+      emailjs.init({ publicKey: emailJsPublicKey });
+      await emailjs.send(emailJsServiceId, emailJsTemplateId, {
+        from_email: fromEmail,
+        to_email: toEmail,
+        reply_to: fromEmail,
+        subject,
+        visitor_name: data.visitorName || data.guestName || "",
+        visited_at: data.visitedAt || data.submittedAt || new Date().toLocaleString("en-IN"),
+        message: formattedDetails,
+        ...data
+      });
+      return;
+    } catch (_err) {
+      // Fall through silently
+    }
+  }
+
+  // 2. Fallback: FormSubmit AJAX when hosted over HTTP/HTTPS
+  if (!emailNotificationEndpoint || window.location.protocol === "file:") return;
+
+  try {
+    await fetch(emailNotificationEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify({
+        _subject: subject,
+        _replyto: fromEmail,
+        _template: "table",
+        _captcha: "false",
+        fromEmail,
+        toEmail,
+        ...data
+      })
+    });
+  } catch (_err) {
+    // Non-blocking: ignore network/offline errors
+  }
+}
+
+/**
  * Clean async hook ready for future REST API / Google Sheets / Firebase integration.
  */
 async function submitRsvpToBackend(payload) {
@@ -986,11 +1138,7 @@ async function submitRsvpToBackend(payload) {
   }
 
   if (WEDDING_CONFIG.rsvpEndpointUrl) {
-    await fetch(WEDDING_CONFIG.rsvpEndpointUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
+    await sendEmailNotification(`Wedding RSVP from ${payload.guestName}`, payload);
   }
 }
 
