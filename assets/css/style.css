@@ -65,9 +65,11 @@ body.envelope-locked {
 ::-webkit-scrollbar {
   width: 9px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--maroon-deep);
 }
+
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-dark));
   border-radius: 10px;
@@ -132,8 +134,13 @@ body.envelope-locked {
 }
 
 @keyframes rotateSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ==========================================================================
@@ -169,8 +176,13 @@ body.envelope-locked {
 }
 
 @keyframes slowDrift {
-  from { background-position: 0 0; }
-  to { background-position: 260px 260px; }
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 260px 260px;
+  }
 }
 
 .particles-canvas,
@@ -193,10 +205,29 @@ body.envelope-locked {
   background-size: contain;
   background-repeat: no-repeat;
 }
-.corner-tl { top: 14px; left: 14px; }
-.corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
-.corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
-.corner-br { bottom: 14px; right: 14px; transform: scale(-1); }
+
+.corner-tl {
+  top: 14px;
+  left: 14px;
+}
+
+.corner-tr {
+  top: 14px;
+  right: 14px;
+  transform: scaleX(-1);
+}
+
+.corner-bl {
+  bottom: 14px;
+  left: 14px;
+  transform: scaleY(-1);
+}
+
+.corner-br {
+  bottom: 14px;
+  right: 14px;
+  transform: scale(-1);
+}
 
 .opening-stage {
   position: relative;
@@ -499,8 +530,17 @@ body.envelope-locked {
 }
 
 @keyframes sealPulse {
-  0%, 100% { transform: scale(0.95); opacity: 0.7; }
-  50% { transform: scale(1.18); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
 }
 
 .opening-footer-actions {
@@ -561,12 +601,15 @@ body.envelope-locked {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
+
   12% {
     opacity: 0.82;
   }
+
   88% {
     opacity: 0.72;
   }
+
   100% {
     transform: translate3d(var(--drift-x, 80px), 112vh, 0) rotate(340deg);
     opacity: 0;
@@ -861,8 +904,15 @@ section {
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
-  50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+  }
 }
 
 .royal-toggler {
@@ -901,7 +951,7 @@ section {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 30% 45%, rgba(139, 0, 24, 0.45) 0%, rgba(44, 5, 13, 0.85) 75%),
-              linear-gradient(180deg, rgba(35, 3, 10, 0.6) 0%, rgba(58, 6, 17, 0.35) 50%, rgba(44, 5, 13, 0.92) 100%);
+    linear-gradient(180deg, rgba(35, 3, 10, 0.6) 0%, rgba(58, 6, 17, 0.35) 50%, rgba(44, 5, 13, 0.92) 100%);
 }
 
 .hero-mandala-watermark {
@@ -920,8 +970,13 @@ section {
 }
 
 @keyframes spinWatermark {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 .hero-arch-frame {
@@ -972,7 +1027,9 @@ section {
 }
 
 @keyframes goldShimmer {
-  to { background-position: 220% center; }
+  to {
+    background-position: 220% center;
+  }
 }
 
 .hero-heart-emblem {
@@ -988,10 +1045,23 @@ section {
 }
 
 @keyframes heartPulse {
-  0%, 100% { transform: scale(1); }
-  25% { transform: scale(1.18); }
-  45% { transform: scale(0.98); }
-  65% { transform: scale(1.14); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.18);
+  }
+
+  45% {
+    transform: scale(0.98);
+  }
+
+  65% {
+    transform: scale(1.14);
+  }
 }
 
 .hero-getting-married {
@@ -1106,8 +1176,15 @@ section {
 }
 
 @keyframes bounceY {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(7px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
 }
 
 /* ==========================================================================
@@ -1214,10 +1291,29 @@ section {
   background-size: contain;
   background-repeat: no-repeat;
 }
-.p-tl { top: 12px; left: 12px; }
-.p-tr { top: 12px; right: 12px; transform: scaleX(-1); }
-.p-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
-.p-br { bottom: 12px; right: 12px; transform: scale(-1); }
+
+.p-tl {
+  top: 12px;
+  left: 12px;
+}
+
+.p-tr {
+  top: 12px;
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+.p-bl {
+  bottom: 12px;
+  left: 12px;
+  transform: scaleY(-1);
+}
+
+.p-br {
+  bottom: 12px;
+  right: 12px;
+  transform: scale(-1);
+}
 
 .crest-svg {
   width: 170px;
@@ -1421,8 +1517,15 @@ section {
 }
 
 @keyframes ringExpand {
-  0% { transform: scale(1); opacity: 0.85; }
-  100% { transform: scale(1.65); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
 }
 
 .bridge-ampersand {
@@ -1846,8 +1949,13 @@ section {
   color: var(--maroon-deep);
 }
 
-.lightbox-nav-btn.prev { left: 14px; }
-.lightbox-nav-btn.next { right: 14px; }
+.lightbox-nav-btn.prev {
+  left: 14px;
+}
+
+.lightbox-nav-btn.next {
+  right: 14px;
+}
 
 /* ==========================================================================
    13. VENUE SECTION
@@ -1985,7 +2093,7 @@ section {
   transition: var(--transition-smooth);
 }
 
-.btn-check:checked + .rsvp-radio-pill {
+.btn-check:checked+.rsvp-radio-pill {
   background: var(--maroon);
   color: var(--gold-light);
   border-color: var(--gold);
@@ -2129,13 +2237,27 @@ section {
 .floating-music-btn.playing .music-equalizer span {
   animation: eqBars 0.85s ease-in-out infinite alternate;
 }
-.floating-music-btn.playing .music-equalizer span:nth-child(2) { animation-delay: 0.2s; }
-.floating-music-btn.playing .music-equalizer span:nth-child(3) { animation-delay: 0.4s; }
-.floating-music-btn.playing .music-equalizer span:nth-child(4) { animation-delay: 0.15s; }
+
+.floating-music-btn.playing .music-equalizer span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.floating-music-btn.playing .music-equalizer span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.floating-music-btn.playing .music-equalizer span:nth-child(4) {
+  animation-delay: 0.15s;
+}
 
 @keyframes eqBars {
-  from { height: 4px; }
-  to { height: 14px; }
+  from {
+    height: 4px;
+  }
+
+  to {
+    height: 14px;
+  }
 }
 
 /* Scroll-to-Top Button */
@@ -2315,9 +2437,61 @@ section {
 }
 
 /* ==========================================================================
+   ROYAL GUEST WELCOME NAME POPUP MODAL
+   ========================================================================== */
+.royal-welcome-modal {
+  z-index: 2150;
+  background: rgba(24, 3, 8, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.royal-welcome-content {
+  background: linear-gradient(165deg, #FFFDF9 0%, #FAF0E1 100%);
+  border: 2px solid var(--gold);
+  border-radius: 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  color: var(--text-dark);
+}
+
+.welcome-crest {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--maroon-rich), var(--maroon-deep));
+  border: 2px solid var(--gold);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 10px 25px rgba(91, 14, 29, 0.3);
+}
+
+.welcome-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--maroon);
+}
+
+.welcome-modal-subtitle {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+.welcome-label {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+/* ==========================================================================
    17. PRINT INVITATION CARD FALLBACK
    ========================================================================== */
 @media print {
+
   .opening-screen,
   .royal-preloader,
   .royal-navbar,

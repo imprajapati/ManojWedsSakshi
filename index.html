@@ -952,6 +952,48 @@
   </audio>
 
   <!-- =========================================================
+       ROYAL GUEST WELCOME NAME POPUP MODAL
+       ========================================================= -->
+  <div class="modal fade royal-welcome-modal" id="guestWelcomeModal" tabindex="-1" data-bs-backdrop="false"
+    data-bs-keyboard="false" aria-labelledby="guestWelcomeTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content royal-welcome-content">
+        <div class="modal-body text-center p-4 p-sm-5">
+          <div class="welcome-crest mb-3" aria-hidden="true">
+            <i class="bi bi-envelope-paper-heart-fill"></i>
+          </div>
+          <span class="section-kicker d-block mb-1">Warm Royal Welcome</span>
+          <h2 class="welcome-modal-title mb-2" id="guestWelcomeTitle">Manoj <span class="text-danger">❤️</span> Sakshi
+          </h2>
+          <p class="welcome-modal-subtitle mb-4">
+            Please enter your name before entering the wedding celebration.
+          </p>
+
+          <form id="guestWelcomeForm" novalidate>
+            <div class="mb-3 text-start">
+              <label for="welcomeGuestName" class="form-label welcome-label">Your Good Name <span
+                  class="text-danger">*</span></label>
+              <div class="input-group royal-input-group">
+                <span class="input-group-text"><i class="bi bi-person-heart"></i></span>
+                <input type="text" class="form-control" id="welcomeGuestName" name="guestName"
+                  placeholder="Enter your full name..." required minlength="2" maxlength="80" autocomplete="name" />
+              </div>
+              <div class="invalid-feedback" id="welcomeGuestNameError">
+                Please enter your name (at least 2 characters) to continue.
+              </div>
+            </div>
+
+            <button type="submit" id="welcomeSubmitBtn" class="btn btn-royal-gold btn-lg w-100 mt-2">
+              <span>Enter Celebration</span>
+              <i class="bi bi-arrow-right-short ms-1"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        GALLERY FULL-SCREEN LIGHTBOX MODAL
        ========================================================= -->
   <div class="modal fade royal-lightbox-modal" id="galleryLightboxModal" tabindex="-1" aria-labelledby="lightboxCaption"
@@ -1011,6 +1053,7 @@
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="assets/js/script.js"></script>
 </body>
 
