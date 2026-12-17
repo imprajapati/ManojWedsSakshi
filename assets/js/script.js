@@ -49,7 +49,7 @@ const WEDDING_CONFIG = {
   venueTiming: "29 Jan • 07:00 PM (Ratna 7 Vage)",
   venueContact: "+91 91069 34787",
   venueMapQuery: "Shiv Ashish Party Plot, Vadodara, Gujarat",
-  venueDirectionsUrl: "https://maps.app.goo.gl/JNwELZBbDYWyEKhf8",
+  venueDirectionsUrl: "https://maps.app.goo.gl/o1tWcVMqmFrPYQsr5",
   venueMapEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.7673914341735!2d73.2373644750093!3d22.324635242013322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fcff648b4a285%3A0xfbe5a460c5fdf8f8!2sShiv%20Ashish%20Party%20Plot!5e0!3m2!1sen!2sin!4v1797484210879!5m2!1sen!2sin",
 
