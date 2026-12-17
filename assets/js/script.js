@@ -27,20 +27,31 @@ const WEDDING_CONFIG = {
 
   heroSubHeader: "Together With Their Families",
   heroTagline: "A sacred union of two souls, blessed by tradition, love, and eternal joy.",
-  weddingDateDisplay: "29 January 2026",
-  weddingDateUpper: "29 JANUARY 2026",
-  countdownSubtitle: "29 January 2026 • Auspicious Wedding Muhurat",
+  weddingDateDisplay: "29 January 2027",
+  weddingDateUpper: "29 JANUARY 2027",
+  countdownSubtitle: "29 January 2027 • Auspicious Wedding Muhurat",
   // ISO 8601 date string (IST +05:30). If past, countdown automatically displays "Our Forever Journey Has Begun ❤️"
-  weddingDateISO: "2026-01-29T19:00:00+05:30",
+  weddingDateISO: "2027-01-29T19:00:00+05:30",
 
+  // Groom Home Address
+  groomVenueName: "Ratnam Bhavan Residency",
+  groomVenueAddress: "Ratnam Bhavan Residency, Vadodara, Gujarat",
+  groomVenueDates: "28 & 29 January 2027",
+  groomVenueTiming: "29 Jan • 05:00 PM (Ghare thi Nikdse)",
+  groomDirectionsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Ratnam+Bhavan+Residency,22.287544,73.245864",
+  groomMapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d461.46846622281976!2d73.24586421028701!3d22.287544000066536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc5006d28249f%3A0x14515837bfd6c739!2sRatnam%20Bhavan%20Residency!5e0!3m2!1sen!2sin!4v1797484043320!5m2!1sen!2sin",
+
+  // Hasth Medap Location
   venueName: "Shiv Ashish Party Plot",
   venueAddress: "Shiv Ashish Party Plot, Vadodara, Gujarat",
-  venueTiming: "07:00 PM Onwards",
+  venueTiming: "29 Jan • 07:00 PM (Ratna 7 Vage)",
   venueContact: "+91 91069 34787",
   venueMapQuery: "Shiv Ashish Party Plot, Vadodara, Gujarat",
   venueDirectionsUrl: "https://maps.app.goo.gl/JNwELZBbDYWyEKhf8",
   venueMapEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d548.6352405875293!2d73.23959316742922!3d22.324791555095782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fcff648b4a285%3A0xfbe5a460c5fdf8f8!2sShiv%20Ashish%20Party%20Plot!5e0!3m2!1sen!2sin!4v1797333784989!5m2!1sen!2sin",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.7673914341735!2d73.2373644750093!3d22.324635242013322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fcff648b4a285%3A0xfbe5a460c5fdf8f8!2sShiv%20Ashish%20Party%20Plot!5e0!3m2!1sen!2sin!4v1797484210879!5m2!1sen!2sin",
 
   // Email notification settings (Both From & To fixed to pragneshprajapati1124@gmail.com)
   // Fill in your EmailJS IDs below so emails send FROM & TO pragneshprajapati1124@gmail.com.
@@ -55,84 +66,207 @@ const WEDDING_CONFIG = {
   // Optional backend endpoint for future RSVP API integration
   rsvpEndpointUrl: "https://formsubmit.co/ajax/pragneshprajapati1124@gmail.com",
 
-  events: [
+  groomEvents: [
     {
-      id: "ganesh-sthapana",
-      title: "Ganesh Sthapana",
+      id: "groom-ganesh-sthapna",
+      side: "Groom Side",
+      dayGroup: "Day 1 • 28 Jan 2027",
+      title: "Ganesh Sthapna",
       icon: "bi-brightness-high-fill",
-      date: "27 January 2026 (Tentative)",
-      time: "09:30 AM Onwards (Editable)",
-      venue: "Prajapati Family Courtyard (Editable)",
+      date: "28 January 2027",
+      time: "04:00 PM (Sanje 4 Vage)",
+      venue: "Ratnam Bhavan Residency (Groom's Home)",
       description:
-        "Invoking Lord Ganesha's divine blessings for an auspicious, harmonious, and joyous beginning to the wedding festivities.",
-      image: "assets/images/gallery/ganesh-sthapana.jpg",
-      icsStart: "20260127T093000",
-      icsEnd: "20260127T120000"
+        "Invoking Lord Ganesha's divine blessings at the Groom's residence for an auspicious beginning.",
+      icsStart: "20270128T160000",
+      icsEnd: "20270128T170000"
     },
     {
-      id: "mehndi",
-      title: "Mehndi Ceremony",
-      icon: "bi-flower1",
-      date: "27 January 2026 (Tentative)",
-      time: "04:00 PM Onwards (Editable)",
-      venue: "Rose Pavilion Lawn (Editable)",
+      id: "groom-mandva-muhrat",
+      side: "Groom Side",
+      dayGroup: "Day 1 • 28 Jan 2027",
+      title: "Mandva Muhrat",
+      icon: "bi-house-heart-fill",
+      date: "28 January 2027",
+      time: "05:00 PM (Sanje 5 Vage)",
+      venue: "Ratnam Bhavan Residency (Groom's Home)",
       description:
-        "An afternoon of intricate henna artistry, folk melodies, vibrant hues, and sweet laughter among family and friends.",
-      image: "assets/images/gallery/mehndi.jpg",
-      icsStart: "20260127T160000",
-      icsEnd: "20260127T193000"
+        "Sacred Mandap installation ritual surrounded by elders, family prayers, and traditional melodies.",
+      icsStart: "20270128T170000",
+      icsEnd: "20270128T183000"
     },
     {
-      id: "haldi",
-      title: "Haldi Ceremony",
-      icon: "bi-sun-fill",
-      date: "28 January 2026 (Tentative)",
-      time: "10:00 AM Onwards (Editable)",
-      venue: "Marigold Heritage Courtyard (Editable)",
-      description:
-        "Bathing the bride and groom in sacred golden turmeric, rose water, and heartfelt blessings beneath canopies of marigold.",
-      image: "assets/images/gallery/haldi.jpg",
-      icsStart: "20260128T100000",
-      icsEnd: "20260128T130000"
-    },
-    {
-      id: "sangeet",
-      title: "Sangeet Ceremony",
+      id: "groom-raas-garba",
+      side: "Groom Side",
+      dayGroup: "Day 1 • 28 Jan 2027",
+      title: "Raas Garba",
       icon: "bi-music-note-list",
-      date: "28 January 2026 (Tentative)",
-      time: "07:30 PM Onwards (Editable)",
-      venue: "Crystal Durbar Hall (Editable)",
+      date: "28 January 2027",
+      time: "09:00 PM (Sanje 9 Vage)",
+      venue: "Ratnam Bhavan Residency (Groom's Home)",
       description:
-        "A dazzling royal evening of music, choreographed family dances, and joyful celebration under glittering chandeliers.",
-      image: "assets/images/gallery/sangeet.jpg",
-      icsStart: "20260128T193000",
-      icsEnd: "20260128T233000"
+        "A vibrant evening of traditional dandiya, energetic garba rhythms, and joyful family celebrations.",
+      icsStart: "20270128T210000",
+      icsEnd: "20270128T233000"
     },
     {
-      id: "wedding",
-      title: "Wedding Ceremony",
+      id: "groom-grah-shanti",
+      side: "Groom Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Grah Shanti",
+      icon: "bi-sun-fill",
+      date: "29 January 2027",
+      time: "09:30 AM (Savare 9:30 Vage)",
+      venue: "Ratnam Bhavan Residency (Groom's Home)",
+      description:
+        "Sacred morning havan and celestial peace prayers blessing Manoj's new chapter of life.",
+      icsStart: "20270129T093000",
+      icsEnd: "20270129T113000"
+    },
+    {
+      id: "groom-bhojan",
+      side: "Groom Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Bhojan",
+      icon: "bi-cup-hot-fill",
+      date: "29 January 2027",
+      time: "12:00 PM (Bapore 12 Vage)",
+      venue: "Ratnam Bhavan Residency (Groom's Home)",
+      description:
+        "Traditional midday wedding feast served with warmth and royal hospitality for family and guests.",
+      icsStart: "20270129T120000",
+      icsEnd: "20270129T143000"
+    },
+    {
+      id: "groom-jaan-prasthan",
+      side: "Groom Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Jaan Prasthan",
+      icon: "bi-stars",
+      date: "29 January 2027",
+      time: "05:00 PM (Sanje 5 Vage • Ghare thi Nikdse)",
+      venue: "Departs from Ratnam Bhavan Residency",
+      description:
+        "Royal Baraat procession departing from the Groom's residence with dhol, music, and joyous celebration.",
+      icsStart: "20270129T170000",
+      icsEnd: "20270129T183000"
+    },
+    {
+      id: "groom-hasth-medap",
+      side: "Groom Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Hasth Medap",
       icon: "bi-hearts",
-      date: "29 January 2026",
-      time: "07:00 PM • Shubh Muhurat (Editable)",
-      venue: "Royal Mandap Courtyard (Editable)",
+      date: "29 January 2027",
+      time: "07:00 PM (Ratna 7 Vage)",
+      venue: "Shiv Ashish Party Plot",
       description:
-        "Baraat welcome, Jaimala, and the sacred Saat Phere around the holy fire as Manoj and Sakshi unite forever.",
-      image: "assets/images/gallery/wedding-ceremony.jpg",
-      icsStart: "20260129T190000",
-      icsEnd: "20260129T235900"
+        "The sacred union of hands and Saat Phere around the holy fire uniting Manoj & Sakshi forever.",
+      highlight: true,
+      icsStart: "20270129T190000",
+      icsEnd: "20270129T230000"
+    }
+  ],
+
+  brideEvents: [
+    {
+      id: "bride-ganesh-sthapna",
+      side: "Bride Side",
+      dayGroup: "Day 1 • 28 Jan 2027",
+      title: "Ganesh Sthapna",
+      icon: "bi-brightness-high-fill",
+      date: "28 January 2027",
+      time: "05:00 PM (Sanje 5 Vage)",
+      venue: "Bride's Residence",
+      description:
+        "Auspicious Ganesh puja at the Bride's home seeking divine grace, peace, and happiness.",
+      icsStart: "20270128T170000",
+      icsEnd: "20270128T180000"
     },
     {
-      id: "reception",
-      title: "Reception",
-      icon: "bi-gem",
-      date: "30 January 2026 (Tentative)",
-      time: "07:30 PM Onwards (Editable)",
-      venue: "Grand Maharaja Ballroom (Editable)",
+      id: "bride-mandva-muhrat",
+      side: "Bride Side",
+      dayGroup: "Day 1 • 28 Jan 2027",
+      title: "Mandva Muhrat",
+      icon: "bi-flower1",
+      date: "28 January 2027",
+      time: "05:30 PM (Sanje 5:30 Vage)",
+      venue: "Bride's Residence",
       description:
-        "An elegant candlelit dinner gala celebrating the newlyweds with royal hospitality, music, and warm blessings.",
-      image: "assets/images/gallery/reception.jpg",
-      icsStart: "20260130T193000",
-      icsEnd: "20260130T230000"
+        "Ceremonial Mandap blessing adorned with marigold garlands, traditional songs, and family rituals.",
+      icsStart: "20270128T173000",
+      icsEnd: "20270128T190000"
+    },
+    {
+      id: "bride-raas-garba",
+      side: "Bride Side",
+      dayGroup: "Day 1 • 28 Jan 2027",
+      title: "Raas Garba",
+      icon: "bi-music-note-list",
+      date: "28 January 2027",
+      time: "08:00 PM (Sanje 8 Vage)",
+      venue: "Bride's Residence",
+      description:
+        "A sparkling evening of folk melodies, graceful garba circles, and unforgettable memories with loved ones.",
+      icsStart: "20270128T200000",
+      icsEnd: "20270128T230000"
+    },
+    {
+      id: "bride-mosaru",
+      side: "Bride Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Mosaru",
+      icon: "bi-gift-fill",
+      date: "29 January 2027",
+      time: "10:00 AM (Savare 10 Vage)",
+      venue: "Bride's Residence",
+      description:
+        "Joyous welcome of the maternal family bearing heartfelt gifts, traditional blessings, and sweet warmth.",
+      icsStart: "20270129T100000",
+      icsEnd: "20270129T120000"
+    },
+    {
+      id: "bride-grah-shanti",
+      side: "Bride Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Grah Shanti",
+      icon: "bi-sun-fill",
+      date: "29 January 2027",
+      time: "01:00 PM (Bapore 1 Vage)",
+      venue: "Bride's Residence",
+      description:
+        "Sacred Vedic prayers and blessings showering Sakshi with harmony, prosperity, and eternal joy.",
+      icsStart: "20270129T130000",
+      icsEnd: "20270129T150000"
+    },
+    {
+      id: "bride-bhojan",
+      side: "Bride Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Bhojan",
+      icon: "bi-cup-hot-fill",
+      date: "29 January 2027",
+      time: "06:00 PM (Sanje 6 Vage)",
+      venue: "Shiv Ashish Party Plot",
+      description:
+        "Evening wedding banquet welcoming all guests with royal flavours before the auspicious Hasth Medap.",
+      icsStart: "20270129T180000",
+      icsEnd: "20270129T193000"
+    },
+    {
+      id: "bride-hasth-medap",
+      side: "Bride Side",
+      dayGroup: "Day 2 • 29 Jan 2027",
+      title: "Hasth Medap",
+      icon: "bi-hearts",
+      date: "29 January 2027",
+      time: "07:00 PM (Ratna 7 Vage)",
+      venue: "Shiv Ashish Party Plot",
+      description:
+        "The sacred union of hands and Saat Phere around the holy fire uniting Manoj & Sakshi forever.",
+      highlight: true,
+      icsStart: "20270129T190000",
+      icsEnd: "20270129T230000"
     }
   ],
 
@@ -230,6 +364,10 @@ function hydrateWeddingConfig() {
     weddingDateDisplay: WEDDING_CONFIG.weddingDateDisplay,
     weddingDateUpper: WEDDING_CONFIG.weddingDateUpper,
     countdownSubtitle: WEDDING_CONFIG.countdownSubtitle,
+    groomVenueName: WEDDING_CONFIG.groomVenueName,
+    groomVenueAddress: WEDDING_CONFIG.groomVenueAddress,
+    groomVenueDates: WEDDING_CONFIG.groomVenueDates,
+    groomVenueTiming: WEDDING_CONFIG.groomVenueTiming,
     venueName: WEDDING_CONFIG.venueName,
     venueTiming: WEDDING_CONFIG.venueTiming,
     venueContact: WEDDING_CONFIG.venueContact
@@ -258,6 +396,15 @@ function hydrateWeddingConfig() {
     mapIframe.src =
       WEDDING_CONFIG.venueMapEmbedUrl ||
       `https://www.google.com/maps?q=${encodedQuery}&output=embed`;
+  }
+
+  const groomDirectionsBtn = document.getElementById("groomDirectionsBtn");
+  if (groomDirectionsBtn && WEDDING_CONFIG.groomDirectionsUrl) {
+    groomDirectionsBtn.href = WEDDING_CONFIG.groomDirectionsUrl;
+  }
+  const groomMapIframe = document.getElementById("groomMapIframe");
+  if (groomMapIframe && WEDDING_CONFIG.groomMapEmbedUrl) {
+    groomMapIframe.src = WEDDING_CONFIG.groomMapEmbedUrl;
   }
 }
 
@@ -302,6 +449,17 @@ function initPreloaderAndEnvelope() {
   if (waxSealBtn) waxSealBtn.addEventListener("click", openEnvelope);
   if (quickOpenBtn) quickOpenBtn.addEventListener("click", openEnvelope);
 
+  const weddingPopupEl = document.getElementById("weddingWelcomePopupModal");
+  const weddingPopupGuestEl = document.getElementById("weddingPopupGuestName");
+
+  if (weddingPopupEl && typeof bootstrap !== "undefined") {
+    weddingPopupEl.addEventListener("click", (e) => {
+      if (e.target === weddingPopupEl) {
+        bootstrap.Modal.getOrCreateInstance(weddingPopupEl).hide();
+      }
+    });
+  }
+
   const enterSiteWithGuest = (guestName) => {
     if (AppState.hasEnteredSite) return;
     AppState.hasEnteredSite = true;
@@ -322,7 +480,15 @@ function initPreloaderAndEnvelope() {
       toggleWeddingMusic(true);
     }
 
-    if (guestName) {
+    // Show the post-name "Welcome to the Wedding" & Mataji Blessings popup
+    if (weddingPopupEl && typeof bootstrap !== "undefined") {
+      if (weddingPopupGuestEl) {
+        weddingPopupGuestEl.textContent = guestName ? `Dear ${guestName}` : "Dear Honoured Guest";
+      }
+      setTimeout(() => {
+        bootstrap.Modal.getOrCreateInstance(weddingPopupEl).show();
+      }, 220);
+    } else if (guestName) {
       showToast(`Welcome, ${guestName}! Enjoy the royal wedding invitation.`);
     }
 
@@ -522,47 +688,97 @@ function initCountdownTimer() {
 }
 
 /* ============================================================================
-   7. WEDDING EVENTS & CALENDAR DOWNLOAD (.ICS)
+   7. WEDDING EVENTS (GROOM & BRIDE SIDE-BY-SIDE) & CALENDAR DOWNLOAD (.ICS)
    ============================================================================ */
-function renderWeddingEvents() {
-  const grid = document.getElementById("eventsGrid");
-  if (!grid) return;
+function buildSideEventsMarkup(eventsList) {
+  let lastDay = "";
+  return eventsList
+    .map((evt) => {
+      const dayHeader =
+        evt.dayGroup && evt.dayGroup !== lastDay
+          ? `
+          <div class="event-day-divider">
+            <span></span>
+            <div class="event-day-pill">${evt.dayGroup}</div>
+            <span></span>
+          </div>`
+          : "";
+      lastDay = evt.dayGroup || lastDay;
 
-  grid.innerHTML = WEDDING_CONFIG.events
-    .map(
-      (evt, index) => `
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="${(index % 3) * 100}">
-        <article class="event-card h-100">
-          <div class="event-card-bg" style="background-image: url('${evt.image}');"></div>
-          <div class="event-card-overlay"></div>
-          <div class="event-card-content">
-            <div class="event-icon-badge"><i class="bi ${evt.icon}"></i></div>
-            <h3 class="event-title">${evt.title}</h3>
-            <ul class="event-meta list-unstyled">
-              <li><i class="bi bi-calendar-event"></i> <span>${evt.date}</span></li>
-              <li><i class="bi bi-clock"></i> <span>${evt.time}</span></li>
-              <li><i class="bi bi-geo-alt"></i> <span>${evt.venue}</span></li>
-            </ul>
-            <p class="event-desc">${evt.description}</p>
-            <div class="event-actions">
-              <button type="button" class="btn btn-event-action add-calendar-btn" data-event-id="${evt.id}">
-                <i class="bi bi-calendar-plus me-1"></i> Save Date
-              </button>
-              <a href="#venue" class="btn btn-event-action">
-                <i class="bi bi-geo me-1"></i> Venue
-              </a>
+      return `
+        ${dayHeader}
+        <article class="side-event-card ${evt.highlight ? "is-highlight" : ""}">
+          <div class="side-event-top">
+            <div class="d-flex align-items-start gap-3">
+              <div class="side-event-icon"><i class="bi ${evt.icon}"></i></div>
+              <div>
+                <h4 class="side-event-title">${evt.title}</h4>
+                <span class="side-event-time-badge">
+                  <i class="bi bi-clock"></i> ${evt.time}
+                </span>
+              </div>
             </div>
           </div>
+          <div class="side-event-meta">
+            <span><i class="bi bi-calendar-event"></i> ${evt.date}</span>
+            <span><i class="bi bi-geo-alt-fill"></i> ${evt.venue}</span>
+          </div>
+          <p class="side-event-desc">${evt.description}</p>
+          <div class="side-event-actions">
+            <button type="button" class="btn btn-event-action add-calendar-btn" data-event-id="${evt.id}">
+              <i class="bi bi-calendar-plus me-1"></i> Save Date
+            </button>
+            <a href="#venue" class="btn btn-event-action">
+              <i class="bi bi-geo me-1"></i> Location Map
+            </a>
+          </div>
         </article>
-      </div>
-    `
-    )
+      `;
+    })
     .join("");
+}
 
-  grid.querySelectorAll(".add-calendar-btn").forEach((btn) => {
+function renderWeddingEvents() {
+  const groomListEl = document.getElementById("groomEventsList");
+  const brideListEl = document.getElementById("brideEventsList");
+  const groomCol = document.getElementById("groomEventsCol");
+  const brideCol = document.getElementById("brideEventsCol");
+  if (!groomListEl || !brideListEl) return;
+
+  groomListEl.innerHTML = buildSideEventsMarkup(WEDDING_CONFIG.groomEvents);
+  brideListEl.innerHTML = buildSideEventsMarkup(WEDDING_CONFIG.brideEvents);
+
+  const allEvents = [...WEDDING_CONFIG.groomEvents, ...WEDDING_CONFIG.brideEvents];
+  document.querySelectorAll(".add-calendar-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const evt = WEDDING_CONFIG.events.find((e) => e.id === btn.dataset.eventId);
+      const evt = allEvents.find((e) => e.id === btn.dataset.eventId);
       if (evt) downloadEventIcs(evt);
+    });
+  });
+
+  // Side filter toggle (Both Sides / Groom's Events / Bride's Events)
+  const filterBtns = document.querySelectorAll(".event-side-filter-btn");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const side = btn.dataset.side || "both";
+
+      if (!groomCol || !brideCol) return;
+      if (side === "groom") {
+        groomCol.className = "col-lg-8 mx-auto";
+        brideCol.className = "col-lg-6 d-none";
+      } else if (side === "bride") {
+        groomCol.className = "col-lg-6 d-none";
+        brideCol.className = "col-lg-8 mx-auto";
+      } else {
+        groomCol.className = "col-lg-6";
+        brideCol.className = "col-lg-6";
+      }
+
+      if (typeof AOS !== "undefined") {
+        AOS.refresh();
+      }
     });
   });
 }
@@ -573,20 +789,20 @@ function downloadEventIcs(evt) {
     "VERSION:2.0",
     "PRODID:-//ManojSakshiWedding//RoyalInvitation//EN",
     "BEGIN:VEVENT",
-    `UID:${evt.id}-manojsakshi@wedding2026`,
-    `DTSTAMP:20260101T000000Z`,
+    `UID:${evt.id}-manojsakshi@wedding2027`,
+    `DTSTAMP:20261217T000000Z`,
     `DTSTART:${evt.icsStart}`,
     `DTEND:${evt.icsEnd}`,
-    `SUMMARY:${evt.title} - ${WEDDING_CONFIG.coupleTitleShort}`,
+    `SUMMARY:${evt.title} (${evt.side}) - ${WEDDING_CONFIG.coupleTitleShort}`,
     `DESCRIPTION:${evt.description}`,
-    `LOCATION:${evt.venue} (${WEDDING_CONFIG.venueAddress})`,
+    `LOCATION:${evt.venue}`,
     "END:VEVENT",
     "END:VCALENDAR"
   ].join("\r\n");
 
   const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
   triggerBlobDownload(blob, `Manoj-Sakshi-${evt.id}.ics`);
-  showToast(`Saved "${evt.title}" to your calendar!`);
+  showToast(`Saved "${evt.title} (${evt.side})" to your calendar!`);
 }
 
 /* ============================================================================
@@ -820,7 +1036,8 @@ function syncMusicUI() {
 function initShareAndPdfFeatures() {
   const whatsappBtn = document.getElementById("whatsappShareBtn");
   const copyBtn = document.getElementById("copyLinkBtn");
-  const pdfBtn = document.getElementById("downloadPdfBtn");
+  const groomPdfBtn = document.getElementById("downloadGroomPdfBtn");
+  const bridePdfBtn = document.getElementById("downloadBridePdfBtn");
 
   if (whatsappBtn) {
     whatsappBtn.addEventListener("click", () => {
@@ -862,85 +1079,299 @@ function initShareAndPdfFeatures() {
     });
   }
 
-  if (pdfBtn) {
-    pdfBtn.addEventListener("click", () => {
-      generateRoyalInvitationPdf();
-      showToast("Downloading Manoj & Sakshi Wedding Invitation PDF...");
+  if (groomPdfBtn) {
+    groomPdfBtn.addEventListener("click", () => {
+      generateSideInvitationPdf("groom");
+      showToast("Downloading Manoj (Groom Side) Wedding Invitation PDF...");
+    });
+  }
+
+  if (bridePdfBtn) {
+    bridePdfBtn.addEventListener("click", () => {
+      generateSideInvitationPdf("bride");
+      showToast("Downloading Sakshi (Bride Side) Wedding Invitation PDF...");
     });
   }
 }
 
 /**
- * Generates a crisp, self-contained valid PDF 1.4 Royal Wedding Invitation Card
- * directly in the browser without external PDF libraries.
+ * Generates a rich, royal, self-contained valid PDF 1.4 Wedding Invitation Card
+ * tailored specifically for either the Groom side ("groom") or Bride side ("bride").
  */
-function generateRoyalInvitationPdf() {
+function generateSideInvitationPdf(side = "groom") {
+  const isGroom = side === "groom";
+  const eventsList = isGroom ? WEDDING_CONFIG.groomEvents : WEDDING_CONFIG.brideEvents;
+  const day1Events = eventsList.filter((e) => e.date.includes("28"));
+  const day2Events = eventsList.filter((e) => e.date.includes("29"));
+
   const sanitize = (str) =>
     String(str)
       .replace(/[^\x20-\x7E]/g, " ")
+      .replace(/\s+/g, " ")
       .replace(/\\/g, "\\\\")
       .replace(/\(/g, "\\(")
       .replace(/\)/g, "\\)")
       .trim();
 
-  const lines = [];
-  // Page background: Ivory (#FDF8F2)
-  lines.push("0.992 0.973 0.949 rg 0 0 595 842 re f");
-  // Outer Royal Maroon Border (#5B0E1D)
-  lines.push("0.357 0.055 0.114 RG 6 w 24 24 547 794 re S");
-  // Inner Champagne Gold Border (#D4AF37)
-  lines.push("0.831 0.686 0.216 RG 2 w 36 36 523 770 re S");
-  // Header Maroon Banner
-  lines.push("0.357 0.055 0.114 rg 50 700 495 86 re f");
-
-  const addCenteredText = (text, y, size, fontKey, r, g, b) => {
-    const clean = sanitize(text);
-    const approxWidth = clean.length * size * 0.48;
-    const x = Math.max(55, Math.round((595 - approxWidth) / 2));
-    lines.push(`BT /${fontKey} ${size} Tf ${r} ${g} ${b} rg ${x} ${y} Td (${clean}) Tj ET`);
+  const estimateWidth = (text, size, fontKey) => {
+    const clean = String(text);
+    const boldFactor = fontKey === "F2" || fontKey === "F4" ? 1.05 : 0.98;
+    let units = 0;
+    for (const ch of clean) {
+      if ("ilI1.,:;|!' ".includes(ch)) units += 0.3;
+      else if ("MWQG@%".includes(ch)) units += 0.78;
+      else if (ch >= "A" && ch <= "Z") units += 0.62;
+      else if (ch >= "0" && ch <= "9") units += 0.54;
+      else units += 0.48;
+    }
+    return units * size * boldFactor;
   };
 
-  addCenteredText("SHUBH VIVAH - ROYAL WEDDING INVITATION", 752, 13, "F2", 0.953, 0.886, 0.702);
-  addCenteredText("Together With Their Families", 720, 12, "F3", 0.992, 0.973, 0.949);
+  const lines = [];
+  const setFill = (r, g, b) => `${r} ${g} ${b} rg`;
+  const setStroke = (r, g, b) => `${r} ${g} ${b} RG`;
 
-  addCenteredText("Manoj Prajapati  &  Sakshi Prajapati", 648, 22, "F2", 0.357, 0.055, 0.114);
-  addCenteredText("29 JANUARY 2026", 614, 15, "F2", 0.608, 0.459, 0.11);
+  const drawRect = (x, y, w, h, fillRgb, strokeRgb, lineWidth = 1) => {
+    if (fillRgb && strokeRgb) {
+      lines.push(`${setFill(...fillRgb)} ${setStroke(...strokeRgb)} ${lineWidth} w ${x} ${y} ${w} ${h} re B`);
+    } else if (fillRgb) {
+      lines.push(`${setFill(...fillRgb)} ${x} ${y} ${w} ${h} re f`);
+    } else if (strokeRgb) {
+      lines.push(`${setStroke(...strokeRgb)} ${lineWidth} w ${x} ${y} ${w} ${h} re S`);
+    }
+  };
 
-  // Decorative Gold Divider
-  lines.push("0.831 0.686 0.216 RG 1.5 w 120 596 m 475 596 l S");
+  const drawDiamond = (cx, cy, r, fillRgb, strokeRgb) => {
+    const cmd = strokeRgb ? "B" : "f";
+    const strokePart = strokeRgb ? `${setStroke(...strokeRgb)} 0.9 w ` : "";
+    lines.push(
+      `${setFill(...fillRgb)} ${strokePart}${cx} ${cy + r} m ${cx + r} ${cy} l ${cx} ${cy - r} l ${cx - r} ${cy} l h ${cmd}`
+    );
+  };
 
-  addCenteredText("With the blessings of our elders and the love of our families,", 562, 12, "F3", 0.173, 0.071, 0.09);
-  addCenteredText("we joyfully invite you to celebrate the wedding of Manoj & Sakshi.", 544, 12, "F3", 0.173, 0.071, 0.09);
-  addCenteredText("Your presence and blessings will make our special day even more memorable.", 522, 12, "F3", 0.173, 0.071, 0.09);
+  const addText = (text, x, y, size, fontKey, rgb) => {
+    const clean = sanitize(text);
+    lines.push(`BT /${fontKey} ${size} Tf ${rgb[0]} ${rgb[1]} ${rgb[2]} rg ${x.toFixed(1)} ${y.toFixed(1)} Td (${clean}) Tj ET`);
+  };
 
-  lines.push("0.831 0.686 0.216 RG 1.2 w 120 500 m 475 500 l S");
-  addCenteredText("WEDDING CELEBRATIONS", 470, 14, "F2", 0.357, 0.055, 0.114);
+  const addCenteredText = (text, y, size, fontKey, rgb, boxX = 0, boxW = 595) => {
+    const clean = String(text).replace(/[^\x20-\x7E]/g, " ").replace(/\s+/g, " ").trim();
+    const w = estimateWidth(clean, size, fontKey);
+    const x = Math.max(boxX + 8, boxX + (boxW - w) / 2);
+    addText(clean, x, y, size, fontKey, rgb);
+  };
 
-  let yPos = 438;
-  WEDDING_CONFIG.events.forEach((evt) => {
-    const line = `${evt.title}  |  ${evt.date}  |  ${evt.time}`;
-    addCenteredText(line, yPos, 10.5, "F1", 0.22, 0.1, 0.12);
-    yPos -= 24;
+  // Palette
+  const IVORY = [0.992, 0.973, 0.949];
+  const CREAM_CARD = [0.988, 0.961, 0.914];
+  const HIGHLIGHT_FILL = [0.984, 0.937, 0.82];
+  const MAROON = [0.357, 0.055, 0.114];
+  const DEEP_RED = [0.545, 0.0, 0.094];
+  const GOLD = [0.831, 0.686, 0.216];
+  const GOLD_LIGHT = [0.953, 0.886, 0.702];
+  const GOLD_DARK = [0.608, 0.459, 0.11];
+  const TEXT_DARK = [0.173, 0.071, 0.09];
+  const TEXT_MUTED = [0.424, 0.302, 0.325];
+
+  // Page background & Royal Triple Border
+  drawRect(0, 0, 595, 842, IVORY, null);
+  drawRect(18, 18, 559, 806, null, MAROON, 5.5);
+  drawRect(28, 28, 539, 786, null, GOLD, 1.8);
+  drawRect(33, 33, 529, 776, null, GOLD_DARK, 0.6);
+
+  // Ornamental Corner Diamonds
+  drawDiamond(33, 809, 6, GOLD, MAROON);
+  drawDiamond(562, 809, 6, GOLD, MAROON);
+  drawDiamond(33, 33, 6, GOLD, MAROON);
+  drawDiamond(562, 33, 6, GOLD, MAROON);
+
+  // Royal Header Banner
+  drawRect(44, 718, 507, 80, MAROON, GOLD, 1.6);
+  drawRect(49, 723, 497, 70, null, GOLD_LIGHT, 0.6);
+
+  addCenteredText("SHUBH VIVAH  |  ROYAL WEDDING INVITATION", 772, 10.5, "F2", GOLD_LIGHT);
+  addCenteredText(
+    isGroom ? "GROOM SIDE INVITATION  -  VAR PAKSH" : "BRIDE SIDE INVITATION  -  KANYA PAKSH",
+    750,
+    13.5,
+    "F2",
+    IVORY
+  );
+  addCenteredText("Together With Their Families", 731, 10.5, "F3", GOLD_LIGHT);
+
+  // Couple & Parents Block
+  addCenteredText(
+    isGroom ? "Manoj Prajapati  &  Sakshi Prajapati" : "Sakshi Prajapati  &  Manoj Prajapati",
+    686,
+    20,
+    "F2",
+    MAROON
+  );
+  addCenteredText(
+    isGroom ? WEDDING_CONFIG.groomParents : WEDDING_CONFIG.brideParents,
+    666,
+    10,
+    "F3",
+    TEXT_MUTED
+  );
+
+  // Gold Date Ribbon
+  drawRect(168, 638, 259, 20, CREAM_CARD, GOLD, 1.2);
+  drawDiamond(178, 648, 3.5, GOLD_DARK, null);
+  drawDiamond(417, 648, 3.5, GOLD_DARK, null);
+  addCenteredText("28 & 29 JANUARY 2027", 644, 10.5, "F2", MAROON, 168, 259);
+
+  addCenteredText(
+    "With the blessings of our elders, we warmly invite you to grace every ceremony.",
+    619,
+    10,
+    "F3",
+    TEXT_DARK
+  );
+
+  // Helper to draw Day Header + Event Cards
+  const drawDaySectionHeader = (label, y) => {
+    drawRect(48, y, 499, 20, MAROON, GOLD, 1);
+    drawDiamond(60, y + 10, 3, GOLD_LIGHT, null);
+    drawDiamond(535, y + 10, 3, GOLD_LIGHT, null);
+    addCenteredText(label, y + 6.5, 9.5, "F2", GOLD_LIGHT, 48, 499);
+  };
+
+  const drawEventCard = (evt, yBottom, cardH = 44) => {
+    const isHl = Boolean(evt.highlight);
+    drawRect(
+      48,
+      yBottom,
+      499,
+      cardH,
+      isHl ? HIGHLIGHT_FILL : CREAM_CARD,
+      isHl ? GOLD_DARK : GOLD,
+      isHl ? 1.5 : 0.85
+    );
+    // Left royal accent strip
+    drawRect(48, yBottom, 4.5, cardH, isHl ? DEEP_RED : MAROON, null);
+
+    // Title
+    addText(evt.title, 62, yBottom + cardH - 15, 11, "F2", isHl ? DEEP_RED : MAROON);
+
+    // Time Badge on the right
+    const cleanTime = evt.time.replace("•", "-");
+    const badgeW = 224;
+    const badgeH = 15;
+    const badgeX = 315;
+    const badgeY = yBottom + cardH - 19;
+    drawRect(badgeX, badgeY, badgeW, badgeH, isHl ? DEEP_RED : MAROON, GOLD, 0.7);
+    addCenteredText(cleanTime, badgeY + 4.5, 7.6, "F4", GOLD_LIGHT, badgeX, badgeW);
+
+    // Venue line
+    addText(`Venue: ${evt.venue}`, 62, yBottom + 15, 8.5, "F4", TEXT_DARK);
+
+    // Description (clean single line)
+    const maxDesc = 92;
+    const desc =
+      evt.description.length > maxDesc
+        ? `${evt.description.slice(0, maxDesc - 3).trim()}...`
+        : evt.description;
+    addText(desc, 62, yBottom + 5, 7.8, "F3", TEXT_MUTED);
+  };
+
+  // DAY 1: 28 JAN 2027 (3 Events)
+  drawDaySectionHeader("DAY 1  |  THURSDAY, 28 JANUARY 2027", 590);
+  let cardY = 539;
+  day1Events.forEach((evt) => {
+    drawEventCard(evt, cardY, 44);
+    cardY -= 50;
   });
 
-  lines.push("0.831 0.686 0.216 RG 1.2 w 120 278 m 475 278 l S");
-  addCenteredText("WEDDING VENUE", 248, 13, "F2", 0.357, 0.055, 0.114);
-  addCenteredText(WEDDING_CONFIG.venueName, 224, 12, "F2", 0.608, 0.459, 0.11);
-  addCenteredText(WEDDING_CONFIG.venueAddress, 202, 10, "F1", 0.25, 0.12, 0.14);
-  addCenteredText(`Concierge: ${WEDDING_CONFIG.venueContact}`, 182, 10, "F1", 0.25, 0.12, 0.14);
+  // DAY 2: 29 JAN 2027 (4 Events)
+  drawDaySectionHeader("DAY 2  |  FRIDAY, 29 JANUARY 2027", 412);
+  cardY = 361;
+  day2Events.forEach((evt) => {
+    const h = evt.highlight ? 46 : 44;
+    drawEventCard(evt, cardY, h);
+    cardY -= 50;
+  });
 
-  addCenteredText("With Warm Regards - Prajapati Families", 104, 13, "F3", 0.357, 0.055, 0.114);
-  addCenteredText("We look forward to celebrating with you!", 80, 10.5, "F1", 0.45, 0.3, 0.33);
+  // Venue & Hospitality Summary Box
+  drawRect(48, 108, 499, 92, CREAM_CARD, GOLD, 1.3);
+  drawRect(48, 182, 499, 18, MAROON, GOLD, 0.9);
+  addCenteredText("WEDDING LOCATIONS & FAMILY CONTACT", 187.5, 9, "F2", GOLD_LIGHT, 48, 499);
+
+  if (isGroom) {
+    addText(
+      `Groom Home Address: ${WEDDING_CONFIG.groomVenueName}, Vadodara`,
+      60,
+      166,
+      9,
+      "F4",
+      MAROON
+    );
+    addText(
+      "Home Rituals (28-29 Jan) & Jaan Prasthan (29 Jan, 05:00 PM - Ghare thi Nikdse)",
+      60,
+      153,
+      8.3,
+      "F1",
+      TEXT_DARK
+    );
+  } else {
+    addText(
+      "Bride Home Ceremonies: Bride's Residence (28 Jan & Morning/Afternoon 29 Jan)",
+      60,
+      166,
+      8.8,
+      "F4",
+      MAROON
+    );
+    addText(
+      "Evening Bhojan (06:00 PM) & Hasth Medap (07:00 PM) at Shiv Ashish Party Plot",
+      60,
+      153,
+      8.3,
+      "F1",
+      TEXT_DARK
+    );
+  }
+
+  addText(
+    `Hasth Medap Venue: ${WEDDING_CONFIG.venueName}, Vadodara (29 Jan, 07:00 PM)`,
+    60,
+    136,
+    9,
+    "F4",
+    DEEP_RED
+  );
+  addText(
+    `Family Contact / RSVP: ${WEDDING_CONFIG.venueContact}  |  Digital Maps available online`,
+    60,
+    119,
+    8.5,
+    "F1",
+    TEXT_MUTED
+  );
+
+  // Royal Footer
+  lines.push(`${setStroke(...GOLD)} 1 w 80 94 m 515 94 l S`);
+  drawDiamond(297.5, 94, 3.5, GOLD_DARK, null);
+  addCenteredText("With Warm Regards  -  Prajapati Families", 72, 12.5, "F3", MAROON);
+  addCenteredText(
+    "Your presence and blessings are the greatest gift on our auspicious celebration.",
+    53,
+    8.8,
+    "F1",
+    TEXT_MUTED
+  );
 
   const streamContent = lines.join("\n");
   const objects = [
     "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
     "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
-    "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> >> endobj",
+    "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >> >> >> endobj",
     `4 0 obj << /Length ${streamContent.length} >> stream\n${streamContent}\nendstream endobj`,
     "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj",
     "6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >> endobj",
-    "7 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >> endobj"
+    "7 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >> endobj",
+    "8 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj"
   ];
 
   let pdf = "%PDF-1.4\n";
@@ -957,7 +1388,10 @@ function generateRoyalInvitationPdf() {
   pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
 
   const blob = new Blob([pdf], { type: "application/pdf" });
-  triggerBlobDownload(blob, "Manoj-Sakshi-Wedding-Invitation.pdf");
+  const fileName = isGroom
+    ? "Manoj-Groom-Wedding-Invitation.pdf"
+    : "Sakshi-Bride-Wedding-Invitation.pdf";
+  triggerBlobDownload(blob, fileName);
 }
 
 function triggerBlobDownload(blob, filename) {
